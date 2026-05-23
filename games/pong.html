@@ -79,7 +79,7 @@
         <canvas id="gameCanvas" width="800" height="400"></canvas>
         <div class="sidebar">
             <div class="score-display">
-                <div style="font-size: 13px; color: #4cd9ff; margin-bottom: 6px;">PLAYER 1 vs AI</div>
+                <div style="font-size: 13px; color: #4cd9ff; margin-bottom: 6px;">PLAYER 1 vs CPU</div>
                 <div style="display: flex; justify-content: space-around;">
                     <div>
                         <div style="font-size: 12px; color: #4cd9ff;">YOU</div>
@@ -87,7 +87,7 @@
                     </div>
                     <div style="font-size: 26px; color: #4cd9ff;">:</div>
                     <div>
-                        <div style="font-size: 12px; color: #4cd9ff;">AI</div>
+                        <div style="font-size: 12px; color: #4cd9ff;">CPU</div>
                         <div class="player-score" id="p2Score">0</div>
                     </div>
                 </div>
@@ -100,7 +100,7 @@
             </div>
             <div class="mode-select">
                 <div style="color: #ffd166; font-weight: bold; margin-bottom: 8px;">GAME MODE</div>
-                <button class="mode-btn active" data-mode="ai" onclick="game.setMode('ai', this)">vs AI</button>
+                <button class="mode-btn active" data-mode="cpu" onclick="game.setMode('cpu', this)">vs CPU</button>
                 <button class="mode-btn" data-mode="2player" onclick="game.setMode('2player', this)">2 Player</button>
                 <button class="mode-btn" data-mode="rally" onclick="game.setMode('rally', this)">Rally Mode</button>
             </div>
@@ -168,15 +168,15 @@
             p1Score: 0, p2Score: 0,
             rallies: 0, currentRally: 0, longestRally: 0,
             ballSpeedMultiplier: 1,
-            mode: 'ai', difficulty: 'medium',
+            mode: 'cpu', difficulty: 'medium',
             gameRunning: false, gamePaused: false, ballStarted: false,
             particles: [], popups: [],
             shake: { mag: 0, dx: 0, dy: 0 },
             titleAlpha: 1, time: 0, stars: [],
             diffMap: {
-                easy:   { ballBase: 3.0, aiSpeed: 2.2 },
-                medium: { ballBase: 4.0, aiSpeed: 3.0 },
-                hard:   { ballBase: 5.2, aiSpeed: 4.0 }
+                easy:   { ballBase: 3.0, cpuSpeed: 2.2 },
+                medium: { ballBase: 4.0, cpuSpeed: 3.0 },
+                hard:   { ballBase: 5.2, cpuSpeed: 4.0 }
             },
             init() {
                 this.ctx = this.canvas.getContext('2d');
@@ -306,7 +306,7 @@
                     audio.score();
                     this.triggerShake(10);
                     this.emitParticles(40, this.height/2, '#ff5cc8', 40);
-                    this.addPopup(this.width*0.75, 80, 'AI SCORES', '#ff5cc8');
+                    this.addPopup(this.width*0.75, 80, 'CPU SCORES', '#ff5cc8');
                 }
                 if (this.ball.x > this.width) {
                     this.p1Score++;
@@ -319,13 +319,13 @@
                     this.emitParticles(this.width-40, this.height/2, '#4cd9ff', 40);
                     this.addPopup(this.width*0.25, 80, 'YOU SCORE', '#4cd9ff');
                 }
-                if (this.mode === 'ai' && this.gameRunning) {
+                if (this.mode === 'cpu' && this.gameRunning) {
                     const paddleCenter = this.p2.y + this.paddleHeight / 2;
-                    const aiSpd = this.diffMap[this.difficulty].aiSpeed;
+                    const cpuSpd = this.diffMap[this.difficulty].cpuSpeed;
                     if (paddleCenter < this.ball.y - 10) {
-                        this.p2.y = Math.min(this.height - this.paddleHeight, this.p2.y + aiSpd);
+                        this.p2.y = Math.min(this.height - this.paddleHeight, this.p2.y + cpuSpd);
                     } else if (paddleCenter > this.ball.y + 10) {
-                        this.p2.y = Math.max(0, this.p2.y - aiSpd);
+                        this.p2.y = Math.max(0, this.p2.y - cpuSpd);
                     }
                 }
             },
