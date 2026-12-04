@@ -1,8 +1,7 @@
 name: Deploy to GitHub Pages
 
 on:
-  push:
-    branches: [main]
+  # GitHub Pages publishes pushes from main through its configured branch source.
   workflow_dispatch:
 
 permissions:
