@@ -2,6 +2,8 @@
 
 > 114 single-file arcade games. No build. No dependencies. Open and play.
 
+[Play the arcade](https://prateek121.github.io/90s-games/) · [Try Asteroids](https://prateek121.github.io/90s-games/games/asteroids.html)
+
 ![90s Games preview](docs/preview.png)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
